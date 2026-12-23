@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; base-uri 'none'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>灵感大王 · 速记</title>
+    <link rel="stylesheet" href="overlay.css" />
+  </head>
+  <body>
+    <div id="stage">
+      <img id="bg" alt="" draggable="false" hidden />
+      <canvas id="annCanvas" hidden></canvas>
+
+      <div id="selection" class="selection" hidden>
+        <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+      </div>
+
+      <div id="idleHint" class="idle-hint" hidden>
+        <span class="gold-dot"></span>
+        <span id="idleTitle">拖动鼠标，框出要记下的画面</span>
+        <span class="idle-sub">松开后可直接写说明 · Enter 保存</span>
+      </div>
+
+      <div id="toolbar" class="toolbar" role="toolbar" aria-label="标注工具" hidden>
+        <div class="tb-brand"><span class="tb-star">✦</span><span>灵感大王</span></div>
+        <span class="tb-sep"></span>
+        <button type="button" class="tool" data-tool="arrow" title="箭头 (A)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M19 5h-8M19 5v8" /></svg><span>箭头</span>
+        </button>
+        <button type="button" class="tool" data-tool="rect" title="矩形框 (R)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="1.5" /></svg><span>矩形</span>
+        </button>
+        <button type="button" class="tool" data-tool="text" title="文字标注 (T)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6V4h14v2M12 4v16M9 20h6" /></svg><span>文字</span>
+        </button>
+        <button type="button" class="tool" data-tool="highlight" title="高亮 (H)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4.5l5 5L9 20H4v-5L14.5 4.5zM12 7l5 5" /></svg><span>高亮</span>
+        </button>
+        <button type="button" class="tool" data-tool="mosaic" title="马赛克（遮住敏感信息）(M)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="4" height="4" /><rect x="12" y="4" width="4" height="4" /><rect x="8" y="8" width="4" height="4" /><rect x="16" y="8" width="4" height="4" /><rect x="4" y="12" width="4" height="4" /><rect x="12" y="12" width="4" height="4" /><rect x="8" y="16" width="4" height="4" /><rect x="16" y="16" width="4" height="4" /></svg><span>马赛克</span>
+        </button>
+        <span class="tb-sep"></span>
+        <button type="button" class="tb-icon" id="btnUndo" title="撤销上一步标注 (Ctrl / ⌘ + Z)" aria-label="撤销上一步" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7L4 12l5 5M4 12h10a5 5 0 010 10h-2" /></svg>
+        </button>
+        <button type="button" class="tb-textbtn" id="btnReselect" title="清空标注，重新拖动框选">重选</button>
+        <span class="tb-size" id="selectionSize">—</span>
+        <button type="button" class="tb-cancel" id="btnCancel" title="取消本次记录 (Esc)"><kbd>Esc</kbd><span>取消</span></button>
+      </div>
+
+      <div id="bottomHint" class="bottom-hint" hidden>
+        选好后按 <kbd>Enter</kbd> 就写入文档，原页面原样留在你眼前
+      </div>
+
+      <input
+        id="inlineText"
+        class="inline-text"
+        type="text"
+        maxlength="60"
+        placeholder="输入标注…"
+        autocomplete="off"
+        spellcheck="false"
+        hidden
+      />
+
+      <aside id="card" class="card" data-type="bug" role="dialog" aria-label="速记卡" hidden>
+        <div class="card-head">
+          <div class="brand-mini">
+            <span class="brand-mark">✦</span>
+            <strong>速记</strong>
+            <span class="brand-sub" id="cardModeLabel">框选记录</span>
+          </div>
+          <div class="card-head-right">
+            <span class="offline-pill"><i></i>离线</span>
+            <span class="drag-cue" aria-hidden="true" title="按住标题拖动卡片，移到不挡画面的位置">
+              <svg viewBox="0 0 10 16"><circle cx="2.5" cy="3" r="1.25"/><circle cx="7.5" cy="3" r="1.25"/><circle cx="2.5" cy="8" r="1.25"/><circle cx="7.5" cy="8" r="1.25"/><circle cx="2.5" cy="13" r="1.25"/><circle cx="7.5" cy="13" r="1.25"/></svg>拖动
+            </span>
+          </div>
+        </div>
+
+        <div class="type-tabs" role="tablist" aria-label="记录类型">
+          <button type="button" class="type-tab" id="tabBug" data-type="bug" role="tab" aria-selected="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8" />
+            </svg>
+            <span>问题</span><span class="num">1</span>
+          </button>
+          <button type="button" class="type-tab" id="tabIdea" data-type="idea" role="tab" aria-selected="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="fill-icon">
+              <path d="M12 2l2.3 7.7L22 12l-7.7 2.3L12 22l-2.3-7.7L2 12l7.7-2.3z" />
+            </svg>
+            <span>灵感</span><span class="num">2</span>
+          </button>
+        </div>
+
+        <div class="field">
+          <div class="note-wrap">
+            <textarea
+              id="noteInput"
+              rows="3"
+              placeholder="哪里不对？怎么复现？"
+              autocomplete="off"
+              spellcheck="false"
+            ></textarea>
+            <div class="note-foot">
+              <span id="noteHint">不必写完整，先记下最关键的一句</span>
+              <span id="noteCount"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="meta-row">
+          <label class="loc-box" for="locInput">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 21s7-6.1 7-11a7 7 0 10-14 0c0 4.9 7 11 7 11z" />
+              <circle cx="12" cy="10" r="2.4" />
+            </svg>
+            <span class="loc-label">位置</span>
+            <input
+              id="locInput"
+              type="text"
+              placeholder="可选：页面 / 功能 / 按钮"
+              maxlength="300"
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </label>
+        </div>
+
+        <div class="target-row">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8l-5-5z" />
+            <path d="M14 3v5h5M9 13h6M9 17h4" />
+          </svg>
+          <span class="target-label">追加到</span>
+          <span class="target-name" id="targetName">灵感与问题记录.docx</span>
+          <button type="button" class="link-btn" id="btnChangeTarget" title="把记录写到另一份 .docx">更改</button>
+        </div>
+
+        <div class="card-error" id="cardError" role="alert" hidden></div>
+
+        <div class="card-foot">
+          <div class="key-hints">
+            <div><kbd>Enter</kbd> 保存，继续手头的事</div>
+            <div><kbd>Shift</kbd> + <kbd>Enter</kbd> 换行</div>
+          </div>
+          <button type="button" class="save-btn" id="btnSave">
+            <span id="saveLabel">保存</span><kbd class="enter-glyph">↵</kbd>
+          </button>
+        </div>
+      </aside>
+
+      <div id="floatMsg" class="float-msg" hidden role="status"></div>
+    </div>
+    <script src="overlay.js"></script>
+  </body>
+</html>

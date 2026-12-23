@@ -1,0 +1,15 @@
+# 依赖与构建产物
+node_modules/
+dist/
+.build-stage/
+build/app.asar
+build/icon.iconset/
+build/*.zip
+
+# 测试输出与旧构建副本
+test/out/
+/main.js
+
+# 系统与日志
+.DS_Store
+*.log

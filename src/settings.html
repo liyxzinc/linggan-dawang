@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; base-uri 'none'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>灵感大王 · 设置</title>
+    <link rel="stylesheet" href="settings.css" />
+  </head>
+  <body>
+    <div class="drag-strip"></div>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">✦</div>
+          <div>
+            <div class="brand-name">灵感大王</div>
+            <div class="brand-sub">先记下来，回头再想</div>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="设置导航">
+          <button type="button" class="nav-item active" data-section="home" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 01-1 1h-5v-6H10v6H5a1 1 0 01-1-1v-8z" /></svg>
+            <span>速记与文档</span>
+          </button>
+          <button type="button" class="nav-item" data-section="hotkeys">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2.5" /><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10" /></svg>
+            <span>快捷键</span>
+          </button>
+          <button type="button" class="nav-item" data-section="data">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.8" /><path d="M5 5.5v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-6M5 11.5v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-6" /></svg>
+            <span>数据与备份</span>
+          </button>
+        </nav>
+
+        <div class="side-foot">
+          <div class="offline-card">
+            <span class="dot"></span>
+            <div>
+              <strong>离线 · 只保存在本机</strong>
+              <small>无账号 · 无联网 · 无遥测</small>
+            </div>
+          </div>
+          <div class="version" id="versionLabel">灵感大王 v0.1.2</div>
+        </div>
+      </aside>
+
+      <main class="content" id="content">
+        <div class="banner error" id="hotkeyErrorBanner" hidden role="alert">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9.5 17h-19L12 3zM12 9v5M12 17v.5" /></svg>
+          <span id="hotkeyErrorText"></span>
+          <button type="button" class="link-btn" id="bannerHotkeysBtn">去改快捷键</button>
+        </div>
+
+        <!-- ============================== 速记与文档 ============================== -->
+        <section class="section active" id="section-home" aria-labelledby="homeTitle">
+          <header class="page-head">
+            <div class="eyebrow">日常速记</div>
+            <h1 id="homeTitle">发现问题，或想到一点什么，<br />随手留在同一份文档里。</h1>
+            <p class="lede">
+              按一下热键，框选、说明、保存。截图会自动裁成你选中的那一块，直接追加进 Word；<br />
+              原页面不会被打断，也不用先打开这个应用。
+            </p>
+          </header>
+
+          <div class="hero-actions">
+            <button type="button" class="action-card primary" id="btnStartCapture">
+              <span class="action-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3" /><rect x="8.5" y="8.5" width="7" height="7" rx="1" /></svg>
+              </span>
+              <span class="action-copy">
+                <strong>框选记录</strong>
+                <small>截图 · 标注 · 写说明</small>
+              </span>
+              <span class="action-key"><span id="heroCaptureKey"></span></span>
+            </button>
+            <button type="button" class="action-card" id="btnStartText">
+              <span class="action-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 6.1L20 11l-6.1 1.9L12 19l-1.9-6.1L4 11l6.1-1.9L12 3z" /><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z" /></svg>
+              </span>
+              <span class="action-copy">
+                <strong>随手记</strong>
+                <small>只写一句灵感或问题</small>
+              </span>
+              <span class="action-key"><span id="heroTextKey"></span></span>
+            </button>
+          </div>
+
+          <div class="hint-line">
+            <span class="dot gold"></span>
+            <span>热键在任何软件里都能用：浏览器、桌面软件，甚至空白桌面。按 <kbd>Esc</kbd> 随时退出。</span>
+          </div>
+
+          <div class="two-col">
+            <article class="card doc-card">
+              <div class="card-head">
+                <span class="card-kicker">写入目标</span>
+                <span class="badge ok" id="targetBadge"><i></i>可写入</span>
+              </div>
+              <div class="doc-line">
+                <span class="doc-icon">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8l-5-5z" /><path d="M14 3v5h5M8.5 12h7M8.5 15.5h7M8.5 19h4" /></svg>
+                </span>
+                <div class="doc-meta">
+                  <strong id="targetName">灵感与问题记录.docx</strong>
+                  <span id="targetDir" class="path-text"></span>
+                </div>
+              </div>
+              <p class="card-desc" id="targetNote">每条记录都会追加到这份文档的末尾，原有内容不会被动。</p>
+              <div class="btn-row">
+                <button type="button" class="btn primary-soft" id="btnOpenTarget">打开文档</button>
+                <button type="button" class="btn" id="btnOpenFolder">所在文件夹</button>
+                <span class="spacer"></span>
+                <button type="button" class="link-btn" id="btnChooseTarget">换一份…</button>
+                <button type="button" class="link-btn" id="btnNewTarget">新建…</button>
+              </div>
+            </article>
+
+            <article class="card queue-card" id="queueCard">
+              <div class="card-head">
+                <span class="card-kicker">写入队列</span>
+                <span class="badge neutral" id="queueBadge"><i></i>空闲</span>
+              </div>
+              <div class="queue-main">
+                <div class="queue-number" id="queueCount">0</div>
+                <div class="queue-copy">
+                  <strong id="queueTitle">没有待写记录</strong>
+                  <span id="queueMessage">保存后会马上追加进文档。遇到 Word 正打开着这份文档，也会等你关掉后自动补写。</span>
+                </div>
+              </div>
+              <div class="queue-error" id="queueError" hidden></div>
+              <div class="btn-row">
+                <button type="button" class="btn primary-soft" id="btnRetry">重试写入</button>
+                <span class="spacer"></span>
+                <button type="button" class="link-btn" id="btnQueueDetails">查看详情</button>
+              </div>
+            </article>
+          </div>
+
+          <article class="card recent-card">
+            <div class="card-head">
+              <span class="card-kicker">最近记下的</span>
+              <span class="tiny" id="recentHint">最多显示 5 条，完整内容在 Word 文档里</span>
+            </div>
+            <div id="recentList" class="recent-list"></div>
+          </article>
+
+          <article class="card pref-card">
+            <div class="pref-row">
+              <div class="pref-copy">
+                <strong>框选时默认选中</strong>
+                <span>打开速记卡时先选「问题」还是「灵感」。记录时随时可按 <kbd>1</kbd> / <kbd>2</kbd> 切换。</span>
+              </div>
+              <div class="seg" role="group" aria-label="框选默认类型">
+                <button type="button" data-default-type="bug">问题</button>
+                <button type="button" data-default-type="idea">灵感</button>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <div class="pref-row">
+              <div class="pref-copy">
+                <strong>登录后自动在后台待命</strong>
+                <span>只驻留在菜单栏 / 系统托盘，不会弹出窗口。<em id="autoLaunchDevNote" hidden>打包为正式应用后生效。</em></span>
+              </div>
+              <button type="button" class="switch" id="autoLaunchSwitch" role="switch" aria-checked="false" aria-label="登录后自动在后台待命"><span></span></button>
+            </div>
+            <div class="inline-feedback error" id="prefFeedback" hidden role="status"></div>
+          </article>
+        </section>
+
+        <!-- ============================== 快捷键 ============================== -->
+        <section class="section" id="section-hotkeys" aria-labelledby="hotkeysTitle">
+          <header class="page-head compact">
+            <div class="eyebrow">快捷键</div>
+            <h1 id="hotkeysTitle">把顺手的组合键，留给自己。</h1>
+            <p class="lede">点击「更改」后，直接按下想用的新组合键。改完立即生效，并记在这台电脑上。</p>
+          </header>
+
+          <article class="card hotkey-card">
+            <div class="hotkey-row">
+              <div class="hotkey-info">
+                <span class="hotkey-icon capture">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3" /><rect x="8.5" y="8.5" width="7" height="7" rx="1" /></svg>
+                </span>
+                <div>
+                  <strong>框选记录</strong>
+                  <span>全屏框选画面，可画箭头、矩形、文字、高亮、马赛克</span>
+                </div>
+              </div>
+              <div class="hotkey-control">
+                <div class="kbd-group" id="keyCapture"></div>
+                <button type="button" class="btn" id="btnRecCapture">更改</button>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <div class="hotkey-row">
+              <div class="hotkey-info">
+                <span class="hotkey-icon text">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 6.1L20 11l-6.1 1.9L12 19l-1.9-6.1L4 11l6.1-1.9L12 3z" /><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z" /></svg>
+                </span>
+                <div>
+                  <strong>随手记</strong>
+                  <span>不截图，只打开一张小卡片，写下灵感或问题</span>
+                </div>
+              </div>
+              <div class="hotkey-control">
+                <div class="kbd-group" id="keyText"></div>
+                <button type="button" class="btn" id="btnRecText">更改</button>
+              </div>
+            </div>
+            <div class="inline-feedback" id="hotkeyFeedback" hidden role="status"></div>
+          </article>
+
+          <article class="card tips-card">
+            <div class="card-kicker">录制小提示</div>
+            <ul class="tips-list">
+              <li><span class="tip-dot"></span><span>组合键需要<b>至少一个修饰键</b>（Windows 为 Ctrl / Alt / Shift，macOS 还可用 ⌘）加 A–Z、0–9 或 F1–F24 中的一个主键。</span></li>
+              <li><span class="tip-dot"></span><span>录制时按 <kbd>Esc</kbd> 取消。两个功能的快捷键不能相同。</span></li>
+              <li><span class="tip-dot"></span><span>如果提示「已被其他程序占用」，换一组即可；原来的快捷键会保持不变，不会失效。</span></li>
+              <li><span class="tip-dot"></span><span>保存一条记录后，框选窗口里也能直接按 <kbd>Enter</kbd> 保存、<kbd>Shift</kbd> + <kbd>Enter</kbd> 换行。</span></li>
+            </ul>
+          </article>
+        </section>
+
+        <!-- ============================== 数据与备份 ============================== -->
+        <section class="section" id="section-data" aria-labelledby="dataTitle">
+          <header class="page-head compact">
+            <div class="eyebrow">数据与备份</div>
+            <h1 id="dataTitle">你的记录，只属于这台电脑。</h1>
+            <p class="lede">没有账号、没有云端、没有任何网络请求。真正的正文保存在你选定的 Word 文档里。</p>
+          </header>
+
+          <article class="card" id="queueDetailCard">
+            <div class="card-head">
+              <span class="card-kicker">写入队列</span>
+              <span class="badge neutral" id="queueDetailBadge"><i></i>空闲</span>
+            </div>
+            <p class="card-desc large" id="queueDetailMessage">当前没有待写记录。</p>
+            <div class="queue-error" id="queueDetailError" hidden></div>
+            <div class="btn-row">
+              <button type="button" class="btn primary-soft" id="btnRetryDetail">重试写入</button>
+            </div>
+            <div class="explain-grid">
+              <div><strong>先收好，再慢慢写</strong><span>按下保存时，记录会先完整地落在本机磁盘。就算 Word 正打开着这份文档，或临时写入失败，也不会丢掉。</span></div>
+              <div><strong>文档关闭后自动补写</strong><span>遇到文档被占用，队列会等你关掉 Word / WPS 后自动追加。也可以点「重试写入」立即重试。</span></div>
+              <div><strong>写前自动备份</strong><span>每次改动文档前，都会把原文件备份到数据目录的 backups 文件夹，只保留最近 3 份。</span></div>
+            </div>
+          </article>
+
+          <article class="card storage-card">
+            <div class="card-head"><span class="card-kicker">本机数据位置</span></div>
+            <div class="path-row">
+              <div><span class="path-label">数据目录</span><code id="dataDirText">—</code></div>
+              <button type="button" class="btn" id="btnOpenDataFolder">打开数据目录</button>
+            </div>
+            <div class="divider"></div>
+            <div class="path-row">
+              <div><span class="path-label">记录文档所在文件夹</span><code id="targetFolderText">—</code></div>
+              <button type="button" class="btn" id="btnOpenFolderData">打开文件夹</button>
+            </div>
+            <div class="divider"></div>
+            <div class="path-row">
+              <div><span class="path-label">运行日志（只在本机）</span><code id="logPathText">—</code></div>
+              <button type="button" class="btn" id="btnOpenLog">查看日志</button>
+            </div>
+            <p class="card-desc">卸载应用或删除应用文件不会主动删除你的 Word 记录。不过，重装系统或换电脑前，记得把 Word 文档和上面的数据目录一起备份。</p>
+          </article>
+
+          <article class="card permission-card" id="screenPermissionCard" hidden>
+            <div class="card-head">
+              <span class="card-kicker">macOS 屏幕录制权限</span>
+              <span class="badge neutral" id="screenPermBadge"><i></i>—</span>
+            </div>
+            <p class="card-desc large" id="screenPermDesc">框选需要读取屏幕画面。第一次按下框选热键时，系统会询问是否允许；如果之前拒绝过，需要到「系统设置 → 隐私与安全性 → 屏幕与系统音频录制」里重新打开。</p>
+            <div class="btn-row">
+              <button type="button" class="btn primary-soft" id="btnScreenPerm">打开系统设置</button>
+            </div>
+          </article>
+
+          <article class="card about-card">
+            <div class="about-brand">
+              <span class="brand-mark large">✦</span>
+              <div>
+                <strong>灵感大王 <span class="about-version" id="aboutVersion">v0.1.2</span></strong>
+                <span>测试现场的问题夹 · 随想随记的灵感便签</span>
+              </div>
+            </div>
+            <p class="card-desc">一个无需联网、无需登录、无需注册的本地小工具。它只做一件事：把此刻的画面和想法收进同一份你能随时打开的 Word 文档。</p>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <div class="notice" id="notice" hidden role="status"></div>
+    <script src="settings.js"></script>
+  </body>
+</html>

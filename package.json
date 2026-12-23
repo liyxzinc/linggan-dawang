@@ -1,0 +1,23 @@
+{
+  "name": "linggan-dawang",
+  "productName": "灵感大王",
+  "version": "0.1.2",
+  "description": "全局热键框选，把问题和灵感加上截图，直接追加进本地 Word 文档。",
+  "main": "src/main.js",
+  "private": true,
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "test": "node test/docx.test.js",
+    "pack:mac": "electron-packager . 灵感大王 --platform=darwin --arch=arm64 --out=dist --overwrite --icon=assets/icon.icns --app-bundle-id=local.linggan.dawang --app-version=0.1.2 --asar --prune=true --ignore='^/(dist|test|scripts|node_modules/\\.cache)' --ignore='^/dist' --extend-info=build/Info.extend.plist",
+    "pack:win": "electron-packager . 灵感大王 --platform=win32 --arch=x64 --out=dist --overwrite --icon=assets/icon.ico --app-version=0.1.2 --asar --prune=true --ignore='^/dist'"
+  },
+  "dependencies": {
+    "fast-xml-parser": "^5.12.1",
+    "jszip": "^3.10.2"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "electron": "^45.8.2"
+  }
+}

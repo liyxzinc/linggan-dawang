@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:;"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>灵感大王 · 提示</title>
+    <link rel="stylesheet" href="./toast.css" />
+  </head>
+  <body>
+    <div id="toast" class="toast" data-tone="success" role="status" aria-live="polite">
+      <span class="toast-icon" id="toastIcon" aria-hidden="true"></span>
+      <span class="toast-text" id="toastText"></span>
+      <span class="toast-action" id="toastAction" hidden>
+        <span id="toastActionLabel">查看</span>
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M6 3.5 10.5 8 6 12.5" />
+        </svg>
+      </span>
+    </div>
+    <script src="./toast.js"></script>
+  </body>
+</html>
