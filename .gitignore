@@ -13,3 +13,8 @@ test/out/
 # 系统与日志
 .DS_Store
 *.log
+
+# 个人记录文档（只留在本机，不纳入 Git）
+灵感与问题记录*
+*.pages
+/*.docx
